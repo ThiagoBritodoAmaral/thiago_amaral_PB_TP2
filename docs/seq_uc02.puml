@@ -1,0 +1,16 @@
+@startuml
+skinparam dpi 150
+actor "Solicitante (ator)" as A
+participant ":LaboratorioService" as L
+participant ":Solicitante" as O
+participant ":Equipamento" as E
+participant ":Emprestimo" as M
+A -> L: cancelar(numero, matricula)
+alt é o dono e não houve retirada
+L -> O: podeConsultar(emprestimo)
+L -> M: cancelar()
+L -> E: liberar()
+else caso contrário
+L --> A: RegraNegocioException
+end
+@enduml

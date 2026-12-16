@@ -1,0 +1,6 @@
+digraph{rankdir=LR;dpi=150;nodesep=.8;ranksep=1.2;node[shape=box,fontname="DejaVu Sans"];edge[fontname="DejaVu Sans",fontsize=11];
+"Responsável (ator)"->":LaboratorioService"[label="1: autorizar(numero, matResp)\l2: confirmarRetirada(numero, matResp, data)\l"];
+":LaboratorioService"->":Emprestimo"[label="1.1: autorizar(responsavel)\l2.1: confirmarRetirada(data): prazo = data + 7\l"];
+":LaboratorioService"->"Responsável (ator)"[label="1.2: [falha] RegraNegocioException\l2.3: [falha] RegraNegocioException\l"];
+":LaboratorioService"->":Equipamento"[label="2.2: emprestar()\l"];
+}

@@ -1,0 +1,8 @@
+digraph{rankdir=LR;dpi=150;nodesep=.8;ranksep=1.2;node[shape=box,fontname="DejaVu Sans"];edge[fontname="DejaVu Sans",fontsize=11];
+"Solicitante (ator)"->":LaboratorioService"[label="1: solicitarEmprestimo(matricula, patrimonio, momento)\l"];
+":LaboratorioService"->":Solicitante"[label="1.1: validarNovaSolicitacao(hoje)\l1.5: adicionar(emprestimo)\l"];
+":Solicitante"->":Emprestimo"[label="1.2: isAtrasado(hoje), isPendenteOuAtivo()\l"];
+":LaboratorioService"->":Equipamento"[label="1.3: reservar()\l"];
+":LaboratorioService"->":Emprestimo"[label="1.4: «create»(numero, solicitante, equipamento, momento)\l"];
+":LaboratorioService"->"Solicitante (ator)"[label="1.6: [falha] RegraNegocioException\l"];
+}

@@ -1,0 +1,20 @@
+@startuml
+skinparam dpi 150
+actor "Responsável (ator)" as A
+participant ":LaboratorioService" as L
+participant ":Equipamento" as E
+participant ":Emprestimo" as M
+A -> L: autorizar(numero, matResp)
+alt aguardando análise
+L -> M: autorizar(responsavel)
+else caso contrário
+L --> A: RegraNegocioException
+end
+A -> L: confirmarRetirada(numero, matResp, data)
+alt autorizado e data válida
+L -> M: confirmarRetirada(data): prazo = data + 7
+L -> E: emprestar()
+else caso contrário
+L --> A: RegraNegocioException
+end
+@enduml

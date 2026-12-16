@@ -1,0 +1,92 @@
+@startuml
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam dpi 150
+abstract class Usuario {
+-matricula: String
+ -nome: String
+ -email: String
+ -ativo: boolean
+ +{abstract} getFuncao(): String
+ +{abstract} podeConsultar(e): boolean
+}
+class Solicitante {
+-tipo: TipoSolicitante
+ ~validarNovaSolicitacao(hoje)
+ ~adicionar(e)
+}
+class ResponsavelLaboratorio
+class Equipamento {
+-patrimonio: String
+ -nome: String
+ -descricao: String
+ -categoria: String
+ -status: StatusEquipamento
+ +isDisponivel()
+ ~reservar()
+ ~emprestar()
+ ~liberar()
+ ~enviarManutencao()
+ ~concluirManutencao()
+}
+class Emprestimo {
+-numero: int
+ -dataSolicitacao: LocalDateTime
+ -dataRetirada: LocalDate
+ -dataPrevista: LocalDate
+ -dataDevolucao: LocalDate
+ -status: StatusEmprestimo
+ +isPendenteOuAtivo()
+ +isAtrasado(hoje)
+ ~cancelar()
+ ~autorizar(r)
+ ~rejeitar(r)
+ ~confirmarRetirada(data)
+ ~finalizar(data, r)
+}
+class LaboratorioService {
++cadastrar(u)
+ +cadastrarEquipamento(m, e)
+ +autenticar(m)
+ +solicitarEmprestimo(m, p, momento)
+ +cancelar(n, m)
+ +autorizar(n, m)
+ +rejeitar(n, m)
+ +confirmarRetirada(n, m, data)
+ +registrarDevolucao(n, m, data)
+ +enviarManutencao(p, m)
+ +concluirManutencao(p, m)
+ +consultarEquipamentos()
+ +consultarEmprestimos(m)
+}
+enum TipoSolicitante {
+ALUNO
+ PROFESSOR
+}
+enum StatusEquipamento {
+DISPONIVEL
+ RESERVADO
+ EMPRESTADO
+ EM_MANUTENCAO
+}
+enum StatusEmprestimo {
+AGUARDANDO_ANALISE
+ AUTORIZADO
+ REJEITADO
+ CANCELADO
+ ATIVO
+ FINALIZADO
+}
+Usuario <|-- Solicitante
+Usuario <|-- ResponsavelLaboratorio
+LaboratorioService o-- "*" Usuario
+LaboratorioService o-- "*" Equipamento
+LaboratorioService *-- "*" Emprestimo
+Solicitante "1" -- "*" Emprestimo
+Emprestimo "*" --> "1" Equipamento
+Emprestimo "*" --> "0..1" ResponsavelLaboratorio : analisadoPor
+Emprestimo "*" --> "0..1" ResponsavelLaboratorio : recebidoPor
+Solicitante --> TipoSolicitante
+Equipamento --> StatusEquipamento
+Emprestimo --> StatusEmprestimo
+@enduml

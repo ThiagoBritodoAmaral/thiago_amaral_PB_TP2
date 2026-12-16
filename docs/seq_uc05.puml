@@ -1,0 +1,14 @@
+@startuml
+skinparam dpi 150
+actor "Responsável (ator)" as A
+participant ":LaboratorioService" as L
+participant ":Equipamento" as E
+participant ":Emprestimo" as M
+A -> L: rejeitar(numero, matResp)
+alt aguardando análise
+L -> M: rejeitar(responsavel)
+L -> E: liberar()
+else caso contrário
+L --> A: RegraNegocioException
+end
+@enduml

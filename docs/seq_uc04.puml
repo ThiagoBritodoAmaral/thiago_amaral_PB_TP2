@@ -1,0 +1,14 @@
+@startuml
+skinparam dpi 150
+actor "Responsável (ator)" as A
+participant ":LaboratorioService" as L
+participant ":Equipamento" as E
+participant ":Emprestimo" as M
+A -> L: registrarDevolucao(numero, matResp, data)
+alt empréstimo ativo e data válida
+L -> M: finalizar(data, responsavel)
+L -> E: liberar()
+else caso contrário
+L --> A: RegraNegocioException
+end
+@enduml

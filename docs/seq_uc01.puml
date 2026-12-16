@@ -1,0 +1,18 @@
+@startuml
+skinparam dpi 150
+actor "Solicitante (ator)" as A
+participant ":LaboratorioService" as L
+participant ":Solicitante" as O
+participant ":Equipamento" as E
+participant ":Emprestimo" as M
+A -> L: solicitarEmprestimo(matricula, patrimonio, momento)
+alt ativo, sem atraso, menos de 2 e equipamento disponível
+L -> O: validarNovaSolicitacao(hoje)
+O -> M: isAtrasado(hoje), isPendenteOuAtivo()
+L -> E: reservar()
+L -> M: «create»(numero, solicitante, equipamento, momento)
+L -> O: adicionar(emprestimo)
+else caso contrário
+L --> A: RegraNegocioException
+end
+@enduml
